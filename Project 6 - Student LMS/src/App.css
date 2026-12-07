@@ -32,7 +32,7 @@ button {
   background: white;
   padding: 35px;
   border-radius: 12px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
 }
 
 .login-card h2 {
@@ -396,7 +396,7 @@ tbody tr {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.45);
+  background: rgba(0, 0, 0, 0.45);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -437,6 +437,73 @@ tbody tr {
 
 .modal-buttons .cancel-btn {
   background: #777;
+}
+
+.student-image {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+}
+
+/* Student Profile Image */
+
+.student-image {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  display: block;
+  margin: auto;
+}
+
+/* Default Avatar */
+
+.student-avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: bold;
+  margin: auto;
+}
+
+/* Image Preview */
+
+.image-preview {
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.preview-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+}
+
+.remove-image-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.remove-image-btn:hover {
+  background: #b02a37;
 }
 
 /* Responsive Design */

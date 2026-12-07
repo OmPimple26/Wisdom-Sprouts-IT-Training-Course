@@ -10,16 +10,48 @@ function Students({ students, setStudents }) {
     email: "",
     phone: "",
     enrollment: "",
-    admission: ""
+    admission: "",
+    image: "",
   };
 
   const [formData, setFormData] = useState(emptyForm);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    const { name, value, files } = e.target;
+
+    if (name === "image") {
+      const file = files[0];
+
+      if (file) {
+        if (!file.type.startsWith("image/")) {
+          alert("Please select a valid image.");
+          e.target.value = "";
+          return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+          alert("Image size should be less than 2MB.");
+          e.target.value = "";
+          return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onloadend = () => {
+          setFormData((prev) => ({
+            ...prev,
+            image: reader.result,
+          }));
+        };
+
+        reader.readAsDataURL(file);
+      }
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    }
   };
 
   const handleSubmit = (e) => {
@@ -28,17 +60,15 @@ function Students({ students, setStudents }) {
     if (editId !== null) {
       setStudents(
         students.map((student) =>
-          student.id === editId
-            ? { ...formData, id: editId }
-            : student
-        )
+          student.id === editId ? { ...formData, id: editId } : student,
+        ),
       );
 
       alert("Student updated successfully!");
     } else {
       const newStudent = {
         ...formData,
-        id: Date.now()
+        id: Date.now(),
       };
 
       setStudents([...students, newStudent]);
@@ -57,7 +87,8 @@ function Students({ students, setStudents }) {
       email: student.email,
       phone: student.phone,
       enrollment: student.enrollment,
-      admission: student.admission
+      admission: student.admission,
+      image: student.image || "",
     });
 
     setEditId(student.id);
@@ -66,25 +97,23 @@ function Students({ students, setStudents }) {
 
   const handleDelete = (id) => {
     const confirmDelete = window.confirm(
-      "Are you sure you want to delete this student?"
+      "Are you sure you want to delete this student?",
     );
 
     if (confirmDelete) {
-      setStudents(
-        students.filter((student) => student.id !== id)
-      );
+      setStudents(students.filter((student) => student.id !== id));
     }
   };
 
-  const filteredStudents = students.filter((student) =>
-    student.name.toLowerCase().includes(search.toLowerCase()) ||
-    student.email.toLowerCase().includes(search.toLowerCase()) ||
-    student.enrollment.toLowerCase().includes(search.toLowerCase())
+  const filteredStudents = students.filter(
+    (student) =>
+      student.name.toLowerCase().includes(search.toLowerCase()) ||
+      student.email.toLowerCase().includes(search.toLowerCase()) ||
+      student.enrollment.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
     <div className="students-content">
-
       <div className="student-header">
         <h3>Students List</h3>
 
@@ -96,11 +125,13 @@ function Students({ students, setStudents }) {
             onChange={(e) => setSearch(e.target.value)}
           />
 
-          <button onClick={() => {
-            setFormData(emptyForm);
-            setEditId(null);
-            setShowForm(true);
-          }}>
+          <button
+            onClick={() => {
+              setFormData(emptyForm);
+              setEditId(null);
+              setShowForm(true);
+            }}
+          >
             + ADD NEW STUDENT
           </button>
         </div>
@@ -125,10 +156,17 @@ function Students({ students, setStudents }) {
               filteredStudents.map((student) => (
                 <tr key={student.id}>
                   <td>
-                    <div className="student-avatar">
-                      {student.name.charAt(0).toUpperCase()}
-                    </div>
-                    {/* <img src={student.image} alt={student.name} className="student-image" onError={(e) => {e.target.style.display = "none";}}/> */}
+                    {student.image ? (
+                      <img
+                        src={student.image}
+                        alt={student.name}
+                        className="student-image"
+                      />
+                    ) : (
+                      <div className="student-avatar">
+                        {student.name.charAt(0).toUpperCase()}
+                      </div>
+                    )}
                   </td>
 
                   <td>{student.name}</td>
@@ -151,7 +189,7 @@ function Students({ students, setStudents }) {
                       onClick={() => handleDelete(student.id)}
                       title="Delete student"
                     >
-                      ♧
+                      🗑︎
                     </button>
                   </td>
                 </tr>
@@ -170,13 +208,9 @@ function Students({ students, setStudents }) {
       {showForm && (
         <div className="modal-overlay">
           <div className="student-modal">
-
-            <h3>
-              {editId !== null ? "Edit Student" : "Add New Student"}
-            </h3>
+            <h3>{editId !== null ? "Edit Student" : "Add New Student"}</h3>
 
             <form onSubmit={handleSubmit}>
-
               <label>Student Name</label>
               <input
                 type="text"
@@ -226,6 +260,40 @@ function Students({ students, setStudents }) {
                 required
               />
 
+              <label>Student Photo</label>
+
+              <input
+                type="file"
+                name="image"
+                accept="image/*"
+                onChange={handleChange}
+              />
+
+              {formData.image && (
+                <div className="image-preview">
+                  <p>Image Preview:</p>
+
+                  <img
+                    src={formData.image}
+                    alt="Student Preview"
+                    className="preview-image"
+                  />
+
+                  <button
+                    type="button"
+                    className="remove-image-btn"
+                    onClick={() =>
+                      setFormData({
+                        ...formData,
+                        image: "",
+                      })
+                    }
+                  >
+                    Remove Image
+                  </button>
+                </div>
+              )}
+
               <div className="modal-buttons">
                 <button type="submit">
                   {editId !== null ? "Update Student" : "Add Student"}
@@ -239,12 +307,10 @@ function Students({ students, setStudents }) {
                   Cancel
                 </button>
               </div>
-
             </form>
           </div>
         </div>
       )}
-
     </div>
   );
 }
