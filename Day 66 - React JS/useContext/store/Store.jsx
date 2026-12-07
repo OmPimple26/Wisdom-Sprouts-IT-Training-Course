@@ -1,31 +1,33 @@
-import { createContext } from "react"
+import { useState,useEffect } from "react";
+import { createContext } from "react";
+import axios from 'axios'
 
 export const myContext = createContext();
 
-const [data,setData] = useState([]);
+export function Store({ children }) {
+  const [data, setData] = useState([]);
 
-  async function getData(){
-    try{
-      const res = await axios.get("https://jsonplaceholder.typicode.com/posts")
-      setData(res.data)
-    }catch(error){
-      console.log(error)
-    }finally{
-      console.log("It's done bro")
+  async function getData() {
+    try {
+      const res = await axios.get("https://jsonplaceholder.typicode.com/posts");
+      setData(res.data);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      console.log("It's done bro");
     }
   }
 
-  useEffect(()=>{
-    getData()
-  },[])
+  useEffect(() => {
+    getData();
+  }, []);
 
-  console.log(data)
-  console.log("App component")
+  console.log(data);
+  console.log("Store component");
 
-export function Store({children}){
-    return(
-        <myContext.Provider value={data}>
-            {children}
-        </myContext.Provider>
-    )
+  return(
+    <myContext.Provider value={{data,setData}}>
+      {children}
+    </myContext.Provider>
+  );
 }
