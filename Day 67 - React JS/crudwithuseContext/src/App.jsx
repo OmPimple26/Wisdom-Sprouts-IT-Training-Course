@@ -6,7 +6,7 @@ import Form from "react-bootstrap/Form";
 import Modal from "react-bootstrap/Modal";
 
 function App() {
-  const {data,loading,addFlower,setName,setImage,setPrice} = useContext(myContext);
+  const {data,loading,addFlower,setName,setImage,setPrice,deleteFlower} = useContext(myContext);
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
@@ -16,7 +16,7 @@ function App() {
 
   return (
     <>
-      <button onClick={()=>{setShow(true)}}>Add Cake</button>
+      <button onClick={()=>{setShow(true)}} style={{backgroundColor:'greenyellow', border:'1px solid black', borderRadius:'4px', marginTop:'2px', marginLeft:'2px', padding:'2px'}}>Add Cake</button>
 
       {loading ? (
         <h1>Loading...</h1>
@@ -34,7 +34,7 @@ function App() {
                 <div className="card-buttons">
                   <button onClick={() => handleEdit(item.id)}>Edit</button>
 
-                  <button onClick={() => handleDelete(item.id)}>Delete</button>
+                  <button onClick={() => deleteFlower(item.id)}>Delete</button>
                 </div>
               </div>
             );

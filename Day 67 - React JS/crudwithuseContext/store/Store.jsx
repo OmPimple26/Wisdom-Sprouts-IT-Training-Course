@@ -18,9 +18,10 @@ export function Crudesh({ children }) {
       setData(res.data);
     } catch (error) {
       console.log(error);
-    } finally {
-      console.log("It's done bro");
-    }
+    } 
+    // finally {
+    //   console.log("It's done bro");
+    // }
   }
 
   useEffect(() => {
@@ -43,8 +44,18 @@ export function Crudesh({ children }) {
     } 
   }
 
+  const deleteFlower = async(id) => {
+    try{
+      await axios.delete(`https://6afc5fe6892984c4494b80e4.mockapi.io/flower_shop/${id}`)
+      alert("Flower deleted successfully");
+      getData();
+    }catch(error){
+      console.log(error);
+    }
+  }
+
   return(
-    <myContext.Provider value={{data,loading,addFlower,setName,setImage,setPrice}}>
+    <myContext.Provider value={{data,loading,addFlower,setName,setImage,setPrice,deleteFlower}}>
         {children}
     </myContext.Provider>
   )
