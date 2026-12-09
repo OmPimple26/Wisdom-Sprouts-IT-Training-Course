@@ -1,6 +1,9 @@
 import React from "react";
+import {useCart} from '../context/CartContext';
 
-const Navbar = () => {
+const Navbar = ({onCartClick}) => {
+  const { cartCount } = useCart();
+  
   return (
     <nav className="navbar">
       <div className="nav-container">
@@ -20,8 +23,8 @@ const Navbar = () => {
 
         {/* Cart Button */}
         <div className="nav-cart">
-          <button onClick={() => alert("Your cart is empty!")}>
-            🛒 Cart
+          <button onClick={onCartClick}>
+            🛒 Cart ({cartCount})
           </button>
         </div>
 
